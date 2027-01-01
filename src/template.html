@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>طفشان — سوالف حقيقية سرية وفورية مع أهل مدينتك ودولتك</title>
+  <style>/*__TAILWIND_CSS__*/</style>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #090d16 55%, #05070c 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.94); opacity: 0.75; }
+      70% { transform: scale(1.18); opacity: 0; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes radarSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .tafshan-ring::before,
+    .tafshan-ring::after {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border-radius: 9999px;
+      border: 2px solid rgba(16, 185, 129, 0.45);
+      animation: pulseRing 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+      pointer-events: none;
+    }
+    .tafshan-ring::after {
+      inset: -24px;
+      border-color: rgba(56, 189, 248, 0.28);
+      animation-delay: 0.8s;
+    }
+    .float-badge {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+    .radar-sweep {
+      background: conic-gradient(from 0deg, rgba(16, 185, 129, 0.42), rgba(16, 185, 129, 0.02) 45%, transparent 60%);
+      animation: radarSpin 2.1s linear infinite;
+    }
+    .chat-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .chat-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.22);
+      border-radius: 9999px;
+    }
+    .msg-enter {
+      animation: msgPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes msgPop {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Top Navigation Bar -->
+  <header class="w-full max-w-2xl mx-auto px-4 pt-3 pb-2 flex items-center justify-between gap-2 z-20">
+    <div class="flex items-center gap-2.5">
+      <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+        <span class="text-xl font-black text-slate-950 select-none">ط</span>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-lg font-extrabold tracking-tight text-white">طفشان</h1>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">بشر حقيقيون 100%</span>
+        </div>
+        <p class="text-xs text-slate-400">سوالف حية بدون بوتات وبدون اسم أو تسجيل</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5">
+      <button id="btnOpenDeploy" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/30 text-indigo-200 text-xs font-bold transition">
+        <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+        <span>رابط النشر</span>
+      </button>
+      <button id="btnOpenSecurity" type="button" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 text-slate-200 text-xs font-semibold transition" title="درع السرية ومنع التداخل">
+        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+        <span class="hidden sm:inline">درع السرية</span>
+      </button>
+      <button id="btnToggleSound" type="button" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 text-slate-300 transition" aria-label="تبديل الصوت">
+        <i id="iconSound" data-lucide="volume-2" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Viewport Container -->
+  <main class="flex-1 w-full max-w-2xl mx-auto px-4 pb-4 flex flex-col">
+
+    <!-- VIEW 1: HOME / LOBBY -->
+    <section id="viewLobby" class="flex-1 flex flex-col justify-between py-3 gap-5">
+      <!-- Zero-Data & Real-Humans Pill -->
+      <div class="mx-auto flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-800 text-xs text-slate-300 float-badge">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>أشخاص حقيقيون فقط • صفر ذكاء اصطناعي • تشفير طرف لطرف</span>
+      </div>
+
+      <!-- Center Big Button & Location Scope -->
+      <div class="flex flex-col items-center text-center my-auto py-2">
+        <h2 class="text-2xl sm:text-3xl font-black text-white leading-snug mb-2">
+          طفشان وتبي تسولف الحين؟
+        </h2>
+        <p class="text-sm text-slate-400 max-w-md mb-7 leading-relaxed">
+          اضغط الزر وبنوصلك مباشرة بأول شخص حقيقي متاح الآن في نفس مدينتك أو دولتك داخل غرفة مشفرة ومعزولة لشخصين فقط.
+        </p>
+
+        <!-- Giant "طفشان" Button -->
+        <div class="relative my-3">
+          <button id="btnStartTafshan" type="button" class="tafshan-ring relative w-44 h-44 sm:w-48 sm:h-48 rounded-full bg-gradient-to-b from-emerald-400 via-emerald-500 to-teal-600 hover:from-emerald-300 hover:to-teal-500 active:scale-95 transition-all duration-200 shadow-2xl shadow-emerald-500/30 flex flex-col items-center justify-center border-4 border-emerald-200/40 group">
+            <span class="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight mb-1 group-hover:scale-105 transition-transform">طفشان</span>
+            <span class="text-xs font-bold text-slate-900/85 bg-white/25 px-3 py-1 rounded-full">اضغط وابدأ سوالف</span>
+          </button>
+        </div>
+
+        <p id="lobbyLiveBadge" class="mt-5 text-xs text-emerald-300/90 font-medium flex items-center gap-1.5">
+          <i data-lucide="users" class="w-3.5 h-3.5"></i>
+          <span>اتصال مباشر بين شخصين حقيقيين فقط — بدون أي ردود آلية</span>
+        </p>
+      </div>
+
+      <!-- Anonymous Location Filter Card (No personal identity collected) -->
+      <div class="bg-slate-900/85 border border-slate-800/90 rounded-3xl p-4 shadow-xl backdrop-blur-md">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400"></i>
+            <span class="text-xs font-bold text-slate-200">نطاق البحث عن المتاحين</span>
+          </div>
+          <!-- Scope Segmented Switch -->
+          <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800">
+            <button id="btnScopeCity" type="button" class="px-3 py-1 rounded-lg text-xs font-bold transition bg-emerald-500 text-slate-950">
+              نفس مدينتي
+            </button>
+            <button id="btnScopeCountry" type="button" class="px-3 py-1 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white">
+              كل دولتي
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="selectCountry" class="block text-[11px] text-slate-400 mb-1">الدولة</label>
+            <select id="selectCountry" class="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-emerald-500 focus:outline-none px-3 py-2.5 text-sm font-semibold text-white">
+            </select>
+          </div>
+          <div id="citySelectWrapper">
+            <label for="selectCity" class="block text-[11px] text-slate-400 mb-1">المدينة</label>
+            <select id="selectCity" class="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-emerald-500 focus:outline-none px-3 py-2.5 text-sm font-semibold text-white">
+            </select>
+          </div>
+        </div>
+
+        <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+          <span id="scopeSummaryText">المطابقة الحالية: المتاحون في الرياض، السعودية</span>
+          <span class="text-emerald-400 font-semibold">هويتك مخفية تماماً</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: REAL-HUMAN MATCHING / RADAR -->
+    <section id="viewMatching" class="hidden flex-1 flex-col items-center justify-center text-center py-6 gap-5">
+      <div class="relative w-40 h-40 flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full border border-emerald-500/30"></div>
+        <div class="absolute inset-4 rounded-full border border-emerald-500/25"></div>
+        <div class="absolute inset-0 rounded-full radar-sweep"></div>
+        <div class="relative w-20 h-20 rounded-full bg-slate-900 border-2 border-emerald-400 flex flex-col items-center justify-center shadow-lg shadow-emerald-500/20">
+          <i data-lucide="radio" class="w-6 h-6 text-emerald-400 animate-pulse"></i>
+          <span id="matchingTimerLabel" class="text-[11px] font-mono font-bold text-emerald-300 mt-0.5">00:00</span>
+        </div>
+      </div>
+
+      <div class="space-y-1.5 max-w-md">
+        <h3 id="matchingTitle" class="text-xl font-extrabold text-white">بانتظار دخول شخص حقيقي متاح...</h3>
+        <p id="matchingSubtitle" class="text-sm text-slate-400 leading-relaxed">لن تدخل الغرفة إلا عند وجود شخص حقيقي آخر يضغط (طفشان) الآن — لا يوجد أي رد آلي أو بوت</p>
+      </div>
+
+      <div class="w-full max-w-sm bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 text-right space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="text-slate-400">توليد مفاتيح ECDH P-256:</span>
+          <span id="stepKeyStatus" class="text-emerald-400 font-bold">تم بالذاكرة ✓</span>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-slate-400 shrink-0">حالة شبكة المطابقة الحية:</span>
+          <span id="stepRoomLockStatus" class="text-amber-300 font-bold truncate">جاري الاتصال بطابور الانتظار...</span>
+        </div>
+      </div>
+
+      <div id="previewHintCard" class="hidden w-full max-w-sm bg-indigo-950/40 border border-indigo-400/30 rounded-2xl p-3 text-xs text-indigo-200 leading-relaxed">
+        أنت الآن داخل شاشة المعاينة؛ ليدخل معك الناس الحقيقيون من جوالاتهم، اضغط <strong>رابط النشر</strong> بالأعلى وانشر الملف برابط عام في ثوانٍ.
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <button id="btnExpandScopeNow" type="button" class="hidden px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-bold border border-emerald-500/35 transition">
+          توسيع البحث لكل الدولة الآن
+        </button>
+        <button id="btnCancelMatching" type="button" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-bold border border-slate-700 transition">
+          إلغاء البحث
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ISOLATED ENCRYPTED CHAT ROOM -->
+    <section id="viewChat" class="hidden flex-1 flex-col bg-slate-900/90 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl min-h-[520px] max-h-[82vh]">
+      <!-- Room Top Header -->
+      <div class="px-3.5 py-3 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="relative shrink-0">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-teal-500/25 to-indigo-500/25 border border-emerald-500/40 flex items-center justify-center text-emerald-300 font-extrabold text-sm" id="peerAvatarBadge">
+              ؟
+            </div>
+            <span id="peerOnlineDot" class="absolute -bottom-0.5 -left-0.5 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-slate-950"></span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span id="peerAliasLabel" class="font-extrabold text-sm text-white truncate">مجهول</span>
+              <span id="peerPlaceBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-emerald-300 border border-slate-700 truncate">الرياض</span>
+            </div>
+            <button id="btnRoomCipherInfo" type="button" class="flex items-center gap-1 text-[11px] text-slate-400 hover:text-emerald-300 transition mt-0.5">
+              <i data-lucide="lock" class="w-3 h-3 text-emerald-400"></i>
+              <span id="roomFingerprintShort">غرفة مشفرة AES-256</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnNextPeer" type="button" class="flex items-center gap-1 px-2.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-bold transition" title="حرق الغرفة والانتقال لشخص آخر">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>شخص ثاني</span>
+          </button>
+          <button id="btnEndChat" type="button" class="flex items-center gap-1 px-2.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold transition" title="إنهاء ومسح المحادثة فوراً">
+            <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+            <span>إنهاء</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Isolation Banner -->
+      <div class="px-3.5 py-1.5 bg-emerald-950/35 border-b border-emerald-500/15 flex items-center justify-between gap-2 text-[11px]">
+        <div class="flex items-center gap-1.5 text-emerald-200/90 truncate">
+          <i data-lucide="shield" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+          <span id="isolationBannerText" class="truncate">اتصال بشري مباشر ومشفر لشخصين فقط — لا يُحفظ أي حرف بعد الخروج</span>
+        </div>
+        <span id="transportBadge" class="px-2 py-0.5 rounded-md bg-slate-900/90 text-emerald-300 border border-slate-700/80 shrink-0 font-mono text-[10px]">LIVE P2P</span>
+      </div>
+
+      <!-- Messages Stream -->
+      <div id="messagesContainer" class="flex-1 overflow-y-auto chat-scroll p-3.5 space-y-2.5">
+      </div>
+
+      <!-- Typing Indicator -->
+      <div id="typingIndicator" class="hidden px-4 py-1.5 text-xs text-emerald-300/90 items-center gap-2">
+        <span class="inline-flex gap-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-bounce"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-bounce" style="animation-delay:0.12s"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-bounce" style="animation-delay:0.24s"></span>
+        </span>
+        <span>الطرف الثاني يكتب الآن...</span>
+      </div>
+
+      <!-- Fun Conversation Icebreakers Bar -->
+      <div class="px-3 pt-2 pb-1.5 bg-slate-950/60 border-t border-slate-800/80 flex items-center gap-1.5 overflow-x-auto">
+        <button id="btnIcebreaker" type="button" class="shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-bold transition">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>سؤال يكسر الطفش</span>
+        </button>
+        <button id="btnWouldYouRather" type="button" class="shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-cyan-300 border border-slate-700 text-xs font-bold transition">
+          <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+          <span>لو خيروك؟</span>
+        </button>
+        <button id="btnVerifyShield" type="button" class="shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-emerald-300 border border-slate-700 text-xs font-semibold transition">
+          <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+          <span>فحص التشفير والعزل</span>
+        </button>
+      </div>
+
+      <!-- Message Composer -->
+      <form id="chatForm" class="p-3 bg-slate-950 border-t border-slate-800 flex items-center gap-2">
+        <input
+          id="chatInput"
+          type="text"
+          maxlength="500"
+          autocomplete="off"
+          placeholder="اكتب سالفتك هنا... (تصل للطرف الحقيقي فقط)"
+          class="flex-1 rounded-2xl bg-slate-900 border border-slate-800 focus:border-emerald-500 focus:outline-none px-4 py-3 text-sm text-white placeholder-slate-500"
+        />
+        <button
+          id="btnSendMsg"
+          type="submit"
+          class="px-4 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-extrabold text-sm flex items-center gap-1.5 transition shrink-0"
+        >
+          <span>إرسال</span>
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- MODAL 1: SECURITY & ANTI-CROSSTALK INSPECTOR -->
+  <div id="modalSecurity" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-slate-900 border border-slate-700 rounded-3xl p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
+            <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-white">درع السرية ومنع تداخل المحادثات</h3>
+            <p class="text-xs text-slate-400">اتصال بشري حقيقي 100% بتشفير Web Crypto</p>
+          </div>
+        </div>
+        <button id="btnCloseSecurity" type="button" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 text-xs">
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3">
+          <span class="text-slate-400 block mb-1">خوارزمية التشفير</span>
+          <span class="text-emerald-300 font-bold font-mono">ECDH P-256 + AES-256-GCM</span>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3">
+          <span class="text-slate-400 block mb-1">حزم غريبة تم صدّها</span>
+          <span id="statBlockedCrossTalk" class="text-amber-300 font-bold font-mono">0 حزمة دخيلة</span>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 col-span-2">
+          <span class="text-slate-400 block mb-1">معرّف الغرفة المعزولة (Room Lock UUID)</span>
+          <span id="statRoomId" class="text-slate-200 font-mono text-[11px] break-all">لا توجد غرفة نشطة حالياً</span>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 col-span-2">
+          <span class="text-slate-400 block mb-1">بصمة المفتاح المشترك (تتطابق فقط على جهازيكما)</span>
+          <span id="statKeyFingerprint" class="text-cyan-300 font-mono text-xs break-all">—</span>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 col-span-2">
+          <span class="text-slate-400 block mb-1">آخر حزمة مشفرة على الشبكة (Ciphertext + AAD)</span>
+          <p id="statLastCiphertext" class="text-slate-400 font-mono text-[11px] break-all leading-relaxed">لم تُرسل رسائل في هذه الجلسة بعد.</p>
+        </div>
+      </div>
+
+      <div class="bg-emerald-950/30 border border-emerald-500/25 rounded-2xl p-3.5 text-xs text-slate-300 space-y-1.5 leading-relaxed">
+        <p class="font-bold text-emerald-300">بشر حقيقيون فقط + صفر تداخل:</p>
+        <p>1. لا يوجد في الكود أي بوت أو ذكاء اصطناعي أو ردود مبرمجة؛ المحادثة تفتح فقط عند اتصال شخصين حقيقيين ببعضهما.</p>
+        <p>2. بمجرد التقاء الطرفين، يُحذف مقعد الانتظار العام فوراً وينتقلان لقناة خاصة مقفلة بمفتاح AES-256-GCM مشتق بين جهازيهما فقط.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <button id="btnSimulateIntrusion" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-200 text-xs font-bold transition">
+          اختبار عملي: محاولة حقن رسالة متداخلة
+        </button>
+        <button id="btnDoneSecurity" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">
+          تم، فهمت
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: DEPLOY & PUBLIC SHAREABLE LINK GUIDE -->
+  <div id="modalDeploy" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-slate-900 border border-slate-700 rounded-3xl p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center">
+            <i data-lucide="rocket" class="w-5 h-5 text-indigo-300"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-white">احصل على رابط عام للعبة في 15 ثانية</h3>
+            <p class="text-xs text-slate-400">ليدخل الناس الحقيقيون ويتحدثوا مع بعض مباشرة</p>
+          </div>
+        </div>
+        <button id="btnCloseDeploy" type="button" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs text-slate-300 leading-relaxed">
+        <div class="bg-emerald-950/35 border border-emerald-500/35 rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-emerald-300">1. أسهل طريقة بدون أي أوامر (سحب وإفلات)</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200">15 ثانية</span>
+          </div>
+          <p class="text-slate-300">فك ضغط <code class="text-emerald-300">tafshan-deploy.zip</code>، واسحب مجلد <code class="text-emerald-300">1-instant-drag-and-drop</code> بالماوس وأفلته داخل صفحة <strong>Netlify Drop</strong> أو <strong>Cloudflare Pages</strong>.</p>
+          <p class="text-slate-400">يعطيك فوراً رابطاً عاماً جاهزاً للنشر يعمل بين الجوالات مباشرة عبر WebRTC المشفر بدون الحاجة لإعداد خادم!</p>
+        </div>
+
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-indigo-300">2. خادم مخصص فائق السرعة: Cloudflare Workers</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300">Durable Objects</span>
+          </div>
+          <p class="text-slate-400">أو ادخل مجلد <code class="text-indigo-300">2-cloudflare-worker</code> وشغّل الأمر للحصول على خادم WebSockets خاص بك:</p>
+          <div class="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 font-mono text-[11px] text-cyan-300" dir="ltr">
+            <span id="cmdWrangler">npx wrangler deploy</span>
+            <button id="btnCopyWrangler" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-sans">نسخ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button id="btnDoneDeploy" type="button" class="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-slate-950 text-xs font-extrabold transition">
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-2 transition-all duration-200 px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-emerald-500/40 text-xs font-bold text-white shadow-xl">
+  </div>
+
+  <script>/*__APP_JS__*/</script>
+</body>
+</html>
+

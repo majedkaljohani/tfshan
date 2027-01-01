@@ -1,12 +1,12 @@
 {
   "name": "tafshan-game",
-  "version": "1.0.0",
-  "description": "لعبة طفشان - سوالف سرية فورية مشفرة طرف لطرف بدون بيانات شخصية",
-  "main": "server.js",
+  "version": "2.1.0",
+  "private": true,
+  "description": "لعبة طفشان - سوالف سرية فورية مشفرة طرف لطرف بين بشر حقيقيين فقط",
   "scripts": {
-    "start": "node server.js"
+    "start": "node 3-node-server/server.js",
+    "build": "node tools/build.js"
   },
-  "dependencies": {
-    "ws": "^8.18.0"
-  }
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" }
 }
