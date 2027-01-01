@@ -1,0 +1,12 @@
+{
+  "name": "tafshan-game",
+  "version": "1.0.0",
+  "description": "لعبة طفشان - سوالف سرية فورية مشفرة طرف لطرف بدون بيانات شخصية",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

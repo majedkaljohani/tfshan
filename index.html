@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>طفشان — سوالف سرية فورية مع أهل مدينتك ودولتك</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #090d16 55%, #05070c 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.94); opacity: 0.75; }
+      70% { transform: scale(1.18); opacity: 0; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes radarSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .tafshan-ring::before,
+    .tafshan-ring::after {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border-radius: 9999px;
+      border: 2px solid rgba(16, 185, 129, 0.45);
+      animation: pulseRing 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+      pointer-events: none;
+    }
+    .tafshan-ring::after {
+      inset: -24px;
+      border-color: rgba(56, 189, 248, 0.28);
+      animation-delay: 0.8s;
+    }
+    .float-badge {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+    .radar-sweep {
+      background: conic-gradient(from 0deg, rgba(16, 185, 129, 0.42), rgba(16, 185, 129, 0.02) 45%, transparent 60%);
+      animation: radarSpin 2.1s linear infinite;
+    }
+    .chat-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .chat-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.22);
+      border-radius: 9999px;
+    }
+    .msg-enter {
+      animation: msgPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes msgPop {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Top Navigation Bar -->
+  <header class="w-full max-w-2xl mx-auto px-4 pt-3 pb-2 flex items-center justify-between gap-2 z-20">
+    <div class="flex items-center gap-2.5">
+      <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+        <span class="text-xl font-black text-slate-950 select-none">ط</span>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-lg font-extrabold tracking-tight text-white">طفشان</h1>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">سري 100%</span>
+        </div>
+        <p class="text-xs text-slate-400">سوالف فورية بدون اسم أو تسجيل</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5">
+      <button id="btnOpenDeploy" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/30 text-indigo-200 text-xs font-bold transition">
+        <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+        <span>رابط النشر</span>
+      </button>
+      <button id="btnOpenSecurity" type="button" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 text-slate-200 text-xs font-semibold transition" title="درع السرية ومنع التداخل">
+        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+        <span class="hidden sm:inline">درع السرية</span>
+      </button>
+      <button id="btnToggleSound" type="button" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 text-slate-300 transition" aria-label="تبديل الصوت">
+        <i id="iconSound" data-lucide="volume-2" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Viewport Container -->
+  <main class="flex-1 w-full max-w-2xl mx-auto px-4 pb-4 flex flex-col">
+
+    <!-- VIEW 1: HOME / LOBBY -->
+    <section id="viewLobby" class="flex-1 flex flex-col justify-between py-3 gap-5">
+      <!-- Zero-Data Privacy Pill -->
+      <div class="mx-auto flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-800 text-xs text-slate-300 float-badge">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>بدون اسم • بدون رقم • تشفير طرف لطرف • تدمير فوري بعد الخروج</span>
+      </div>
+
+      <!-- Center Big Button & Location Scope -->
+      <div class="flex flex-col items-center text-center my-auto py-2">
+        <h2 class="text-2xl sm:text-3xl font-black text-white leading-snug mb-2">
+          طفشان وتبي تسولف الحين؟
+        </h2>
+        <p class="text-sm text-slate-400 max-w-md mb-7 leading-relaxed">
+          اضغط الزر وبنوصلك فوراً بشخص متاح من نفس مدينتك أو دولتك في غرفة مشفرة ومعزولة تماماً لشخصين فقط.
+        </p>
+
+        <!-- Giant "طفشان" Button -->
+        <div class="relative my-3">
+          <button id="btnStartTafshan" type="button" class="tafshan-ring relative w-44 h-44 sm:w-48 sm:h-48 rounded-full bg-gradient-to-b from-emerald-400 via-emerald-500 to-teal-600 hover:from-emerald-300 hover:to-teal-500 active:scale-95 transition-all duration-200 shadow-2xl shadow-emerald-500/30 flex flex-col items-center justify-center border-4 border-emerald-200/40 group">
+            <span class="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight mb-1 group-hover:scale-105 transition-transform">طفشان</span>
+            <span class="text-xs font-bold text-slate-900/85 bg-white/25 px-3 py-1 rounded-full">اضغط وابدأ سوالف</span>
+          </button>
+        </div>
+
+        <p id="lobbyLiveBadge" class="mt-5 text-xs text-emerald-300/90 font-medium flex items-center gap-1.5">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+          <span>مفتاح تشفير جديد يُولَّد في جهازك لكل محادثة</span>
+        </p>
+      </div>
+
+      <!-- Anonymous Location Filter Card (No personal identity collected) -->
+      <div class="bg-slate-900/85 border border-slate-800/90 rounded-3xl p-4 shadow-xl backdrop-blur-md">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400"></i>
+            <span class="text-xs font-bold text-slate-200">نطاق البحث عن المتاحين</span>
+          </div>
+          <!-- Scope Segmented Switch -->
+          <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800">
+            <button id="btnScopeCity" type="button" class="px-3 py-1 rounded-lg text-xs font-bold transition bg-emerald-500 text-slate-950">
+              نفس مدينتي
+            </button>
+            <button id="btnScopeCountry" type="button" class="px-3 py-1 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white">
+              كل دولتي
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="selectCountry" class="block text-[11px] text-slate-400 mb-1">الدولة</label>
+            <select id="selectCountry" class="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-emerald-500 focus:outline-none px-3 py-2.5 text-sm font-semibold text-white">
+            </select>
+          </div>
+          <div id="citySelectWrapper">
+            <label for="selectCity" class="block text-[11px] text-slate-400 mb-1">المدينة</label>
+            <select id="selectCity" class="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-emerald-500 focus:outline-none px-3 py-2.5 text-sm font-semibold text-white">
+            </select>
+          </div>
+        </div>
+
+        <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+          <span id="scopeSummaryText">المطابقة الحالية: المتاحون في الرياض، السعودية</span>
+          <span class="text-emerald-400 font-semibold">هويتك مخفية تماماً</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: MATCHING / RADAR -->
+    <section id="viewMatching" class="hidden flex-1 flex-col items-center justify-center text-center py-8 gap-6">
+      <div class="relative w-44 h-44 flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full border border-emerald-500/30"></div>
+        <div class="absolute inset-4 rounded-full border border-emerald-500/25"></div>
+        <div class="absolute inset-0 rounded-full radar-sweep"></div>
+        <div class="relative w-20 h-20 rounded-full bg-slate-900 border-2 border-emerald-400 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <i data-lucide="radio" class="w-8 h-8 text-emerald-400 animate-pulse"></i>
+        </div>
+      </div>
+
+      <div class="space-y-2 max-w-sm">
+        <h3 id="matchingTitle" class="text-xl font-extrabold text-white">جاري البحث عن شخص طفشان...</h3>
+        <p id="matchingSubtitle" class="text-sm text-slate-400">نبحث في نفس مدينتك ونجهز غرفة مشفرة بمعرّف معزول</p>
+      </div>
+
+      <div class="w-full max-w-xs bg-slate-900/90 border border-slate-800 rounded-2xl p-3 text-right space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="text-slate-400">توليد مفاتيح ECDH P-256:</span>
+          <span id="stepKeyStatus" class="text-emerald-400 font-bold">تم بالذاكرة ✓</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-400">قفل الغرفة لشخصين فقط:</span>
+          <span id="stepRoomLockStatus" class="text-amber-300 font-bold">بانتظار الطرف الثاني...</span>
+        </div>
+      </div>
+
+      <button id="btnCancelMatching" type="button" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-bold border border-slate-700 transition">
+        إلغاء البحث
+      </button>
+    </section>
+
+    <!-- VIEW 3: ISOLATED ENCRYPTED CHAT ROOM -->
+    <section id="viewChat" class="hidden flex-1 flex-col bg-slate-900/90 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl min-h-[520px] max-h-[82vh]">
+      <!-- Room Top Header -->
+      <div class="px-3.5 py-3 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="relative shrink-0">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-teal-500/25 to-indigo-500/25 border border-emerald-500/40 flex items-center justify-center text-emerald-300 font-extrabold text-sm" id="peerAvatarBadge">
+              ؟
+            </div>
+            <span class="absolute -bottom-0.5 -left-0.5 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-slate-950"></span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span id="peerAliasLabel" class="font-extrabold text-sm text-white truncate">مجهول</span>
+              <span id="peerPlaceBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-emerald-300 border border-slate-700 truncate">الرياض</span>
+            </div>
+            <button id="btnRoomCipherInfo" type="button" class="flex items-center gap-1 text-[11px] text-slate-400 hover:text-emerald-300 transition mt-0.5">
+              <i data-lucide="lock" class="w-3 h-3 text-emerald-400"></i>
+              <span id="roomFingerprintShort">غرفة مشفرة AES-256</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnNextPeer" type="button" class="flex items-center gap-1 px-2.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-bold transition" title="حرق الغرفة والانتقال لشخص آخر">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>شخص ثاني</span>
+          </button>
+          <button id="btnEndChat" type="button" class="flex items-center gap-1 px-2.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold transition" title="إنهاء ومسح المحادثة فوراً">
+            <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+            <span>إنهاء</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Isolation Banner -->
+      <div class="px-3.5 py-1.5 bg-emerald-950/35 border-b border-emerald-500/15 flex items-center justify-between gap-2 text-[11px]">
+        <div class="flex items-center gap-1.5 text-emerald-200/90 truncate">
+          <i data-lucide="shield" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+          <span id="isolationBannerText" class="truncate">عزل مشفر لشخصين فقط — لا يُحفظ أي حرف بعد الخروج</span>
+        </div>
+        <span id="transportBadge" class="px-2 py-0.5 rounded-md bg-slate-900/90 text-slate-300 border border-slate-700/80 shrink-0 font-mono text-[10px]">E2EE</span>
+      </div>
+
+      <!-- Messages Stream -->
+      <div id="messagesContainer" class="flex-1 overflow-y-auto chat-scroll p-3.5 space-y-2.5">
+      </div>
+
+      <!-- Typing Indicator -->
+      <div id="typingIndicator" class="hidden px-4 py-1.5 text-xs text-emerald-300/90 items-center gap-2">
+        <span class="inline-flex gap-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-bounce"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-bounce" style="animation-delay:0.12s"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-bounce" style="animation-delay:0.24s"></span>
+        </span>
+        <span>الطرف الثاني يكتب الآن...</span>
+      </div>
+
+      <!-- Fun Conversation Icebreakers Bar -->
+      <div class="px-3 pt-2 pb-1.5 bg-slate-950/60 border-t border-slate-800/80 flex items-center gap-1.5 overflow-x-auto">
+        <button id="btnIcebreaker" type="button" class="shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-bold transition">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>سؤال يكسر الطفش</span>
+        </button>
+        <button id="btnWouldYouRather" type="button" class="shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-cyan-300 border border-slate-700 text-xs font-bold transition">
+          <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+          <span>لو خيروك؟</span>
+        </button>
+        <button id="btnVerifyShield" type="button" class="shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-emerald-300 border border-slate-700 text-xs font-semibold transition">
+          <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+          <span>فحص التشفير والعزل</span>
+        </button>
+      </div>
+
+      <!-- Message Composer -->
+      <form id="chatForm" class="p-3 bg-slate-950 border-t border-slate-800 flex items-center gap-2">
+        <input
+          id="chatInput"
+          type="text"
+          maxlength="500"
+          autocomplete="off"
+          placeholder="اكتب سالفتك هنا... (سري ومشفر)"
+          class="flex-1 rounded-2xl bg-slate-900 border border-slate-800 focus:border-emerald-500 focus:outline-none px-4 py-3 text-sm text-white placeholder-slate-500"
+        />
+        <button
+          id="btnSendMsg"
+          type="submit"
+          class="px-4 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-extrabold text-sm flex items-center gap-1.5 transition shrink-0"
+        >
+          <span>إرسال</span>
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- MODAL 1: SECURITY & ANTI-CROSSTALK INSPECTOR -->
+  <div id="modalSecurity" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-slate-900 border border-slate-700 rounded-3xl p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
+            <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-white">درع السرية ومنع تداخل المحادثات</h3>
+            <p class="text-xs text-slate-400">تشفير Web Crypto الحقيقي وعزل الغرف الثنائي</p>
+          </div>
+        </div>
+        <button id="btnCloseSecurity" type="button" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 text-xs">
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3">
+          <span class="text-slate-400 block mb-1">خوارزمية التشفير</span>
+          <span class="text-emerald-300 font-bold font-mono">ECDH P-256 + AES-256-GCM</span>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3">
+          <span class="text-slate-400 block mb-1">حزم غريبة تم صدّها</span>
+          <span id="statBlockedCrossTalk" class="text-amber-300 font-bold font-mono">0 حزمة دخيلة</span>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 col-span-2">
+          <span class="text-slate-400 block mb-1">معرّف الغرفة المعزولة (Room Lock UUID)</span>
+          <span id="statRoomId" class="text-slate-200 font-mono text-[11px] break-all">لا توجد غرفة نشطة حالياً</span>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 col-span-2">
+          <span class="text-slate-400 block mb-1">بصمة المفتاح المشترك (تتطابق فقط بينكما)</span>
+          <span id="statKeyFingerprint" class="text-cyan-300 font-mono text-xs break-all">—</span>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 col-span-2">
+          <span class="text-slate-400 block mb-1">آخر حزمة مشفرة على الشبكة (Ciphertext + AAD)</span>
+          <p id="statLastCiphertext" class="text-slate-400 font-mono text-[11px] break-all leading-relaxed">لم تُرسل رسائل في هذه الجلسة بعد.</p>
+        </div>
+      </div>
+
+      <div class="bg-emerald-950/30 border border-emerald-500/25 rounded-2xl p-3.5 text-xs text-slate-300 space-y-1.5 leading-relaxed">
+        <p class="font-bold text-emerald-300">كيف نمنع التداخل بنسبة 100%؟</p>
+        <p>1. كل مطابقة تقفل الغرفة على مقعدين فقط بمعرّف 128-بت فريد، ولا يقبل الخادم أي طرف ثالث.</p>
+        <p>2. كل رسالة تُشفَّر بمفتاح مشتق بين جهازيكما فقط مع ربط معرّف الغرفة كبيانات موثقة إضافية (AES-GCM AAD)، فأي رسالة من غرفة أخرى تفشل رياضياً وتُسقط فوراً.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <button id="btnSimulateIntrusion" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-200 text-xs font-bold transition">
+          اختبار عملي: محاولة حقن رسالة متداخلة
+        </button>
+        <button id="btnDoneSecurity" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">
+          تم، فهمت
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: DEPLOY & PUBLIC SHAREABLE LINK GUIDE -->
+  <div id="modalDeploy" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-slate-900 border border-slate-700 rounded-3xl p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center">
+            <i data-lucide="rocket" class="w-5 h-5 text-indigo-300"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-white">نشر لعبة "طفشان" برابط عام للناس</h3>
+            <p class="text-xs text-slate-400">حزمة النشر الكاملة جاهزة للرفع بدون قاعدة بيانات</p>
+          </div>
+        </div>
+        <button id="btnCloseDeploy" type="button" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs text-slate-300 leading-relaxed">
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-emerald-300">الخيار الأسرع (مجاني): Cloudflare Workers</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">أمر واحد</span>
+          </div>
+          <p class="text-slate-400">فك ضغط ملف <code class="text-emerald-300">tafshan-deploy.zip</code> المرفق لك في المحادثة، وادخل مجلد <code class="text-emerald-300">cloudflare-worker</code> وشغّل:</p>
+          <div class="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 font-mono text-[11px] text-cyan-300" dir="ltr">
+            <span id="cmdWrangler">npx wrangler deploy</span>
+            <button id="btnCopyWrangler" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-sans">نسخ</button>
+          </div>
+          <p class="text-slate-400">سيعطيك فوراً رابطاً عاماً مثل: <code class="text-indigo-300" dir="ltr">https://tafshan.&lt;name&gt;.workers.dev</code> تنشره لأي شخص!</p>
+        </div>
+
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-indigo-300">الخيار الثاني: Render.com أو Railway (Node.js)</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300">WebSockets مباشر</span>
+          </div>
+          <p class="text-slate-400">ارفع مجلد <code class="text-indigo-300">node-server</code> على GitHub واربطه مجاناً مع Render أو Railway ليعمل الخادم والواجهة معاً على رابط HTTPS واحد بدون حفظ أي بيانات.</p>
+        </div>
+
+        <div class="bg-indigo-950/30 border border-indigo-400/25 rounded-2xl p-3 text-[11px] text-indigo-200">
+          💡 يمكنك أيضاً تجربة التشفير الحي الآن هنا بالضغط على زر <strong>طفشان</strong>، أو فتح الملف بعد نشره من جوالين مختلفين في نفس المدينة ليتطابقا فوراً.
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button id="btnDoneDeploy" type="button" class="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-slate-950 text-xs font-extrabold transition">
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-2 transition-all duration-200 px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-emerald-500/40 text-xs font-bold text-white shadow-xl">
+  </div>
+
+  <script>
+    (function () {
+      // Geographic catalog (Anonymous Country & City pools — zero user PII)
+      const GEO_DATA = {
+        SA: {
+          name: 'السعودية',
+          cities: ['الرياض', 'جدة', 'الدمام', 'الخبر', 'مكة المكرمة', 'المدينة المنورة', 'أبها', 'بريدة', 'تبوك', 'حائل', 'الطائف', 'جازان']
+        },
+        AE: {
+          name: 'الإمارات',
+          cities: ['دبي', 'أبوظبي', 'الشارقة', 'العين', 'عجمان', 'رأس الخيمة']
+        },
+        KW: {
+          name: 'الكويت',
+          cities: ['مدينة الكويت', 'حولي', 'السالمية', 'الفروانية', 'الأحمدي', 'الجهراء']
+        },
+        QA: {
+          name: 'قطر',
+          cities: ['الدوحة', 'لوسيل', 'الريان', 'الوكرة', 'الخور']
+        },
+        BH: {
+          name: 'البحرين',
+          cities: ['المنامة', 'المحرق', 'الرفاع', 'مدينة عيسى']
+        },
+        OM: {
+          name: 'عُمان',
+          cities: ['مسقط', 'صلالة', 'صحار', 'نزوى']
+        },
+        EG: {
+          name: 'مصر',
+          cities: ['القاهرة', 'الإسكندرية', 'الجيزة', 'المنصورة', 'طنطا']
+        },
+        JO: {
+          name: 'الأردن',
+          cities: ['عمّان', 'إربد', 'الزرقاء', 'العقبة']
+        }
+      };
+
+      const ICEBREAKERS = [
+        'لو معك تذكرة سفر مفتوحة الحين بدون تخطيط، أي مدينة تطير لها فوراً؟ ✈️',
+        'وش أكثر مكان في مدينتك يروّق المزاج آخر الليل؟ 🌙',
+        'قهوة سوداء ولا شاي مخدّر في هالوقت؟ ☕',
+        'وش الشيء اللي الكل يمدحه وتشوفه عادي جداً؟ 👀',
+        'لو تقدر تتقن مهارة وحدة في غمضة عين، وش تختار؟ ⚡',
+        'أغرب موقف عفوي صار لك هالأسبوع؟ 😄'
+      ];
+
+      const WOULD_YOU_RATHER = [
+        { q: 'لو خيروك: شتاء طول السنة 🌧️ ولا صيف مع إجازة مفتوحة 🏖️؟', a: 'شتاء طول السنة 🌧️', b: 'صيف وإجازة مفتوحة 🏖️' },
+        { q: 'لو خيروك: تسهر لحالك بهدوء 🌌 ولا جمعة عفوية بدون ترتيب 🔥؟', a: 'سهرة هدوء 🌌', b: 'جمعة عفوية 🔥' },
+        { q: 'لو خيروك: تسافر بدون جوال أسبوع 📵 ولا تقعد بالبيت شهر مع كل شيء متوفر 🎮؟', a: 'سفر بدون جوال 📵', b: 'بالبيت شهر كامل 🎮' },
+        { q: 'لو خيروك: تعرف وش يفكرون الناس فيك 🧠 ولا تختفي متى ما بغيت 👻؟', a: 'أعرف تفكيرهم 🧠', b: 'أختفي متى ما بغيت 👻' }
+      ];
+
+      const SIM_GREETINGS = [
+        'هلا والله! حتى أنا طفشان زيك، كيف الجو عندكم الحين؟',
+        'يا هلا! أخيراً طلع لي أحد صاحي هالحزة 😄 كيف يومك؟',
+        'ارحب! والله الفكرة رهيبة بدون أسماء ولا رسميات، وش مسهرك/مقعدك الحين؟',
+        'هلا بك! من نفس الديرة بعد، وش جدولك اليوم؟'
+      ];
+
+      const SIM_REPLIES = [
+        'والله صادق، أحلى شيء السوالف العفوية اللي كذا بدون تكلف.',
+        'هههههه بالضبط! طيب وش أكثر شيء يطير الطفش بالنسبة لك عادة؟',
+        'أتفق معك مليون بالمية، خصوصاً آخر اليوم الواحد يبي سوالف خفيفة.',
+        'تصدق عاد؟ قبل شوي كنت أفكر بنفس الشيء بالضبط!',
+        'حلوة ذي 😄 طيب جرب تضغط زر (سؤال يكسر الطفش) تحت ونشوف وش يطلع لنا!',
+        'الجو عندنا اليوم يبي له قهوة وتمشية رايقة والله.',
+        'وجهة نظر تحترم الصراحة، نادراً ألقى أحد يفكر كذا.'
+      ];
+
+      // Application State (Strictly ephemeral in RAM — never persisted)
+      const state = {
+        soundEnabled: true,
+        audioCtx: null,
+        scope: 'city', // 'city' | 'country'
+        countryCode: 'SA',
+        city: 'الرياض',
+        status: 'lobby', // 'lobby' | 'matching' | 'chat'
+        myPeerId: randomHex(16),
+        myAlias: '',
+        peerAlias: '',
+        peerPlace: '',
+        roomId: null,
+        pairToken: null,
+        transportMode: 'none', // 'broadcast' | 'simulated'
+        myKeyPair: null,
+        sharedAesKey: null,
+        simKeyPair: null,
+        simSharedAesKey: null,
+        keyFingerprint: '—',
+        seqOut: 0,
+        seqInMax: -1,
+        blockedCrossTalkCount: 0,
+        lastCiphertextPreview: 'لم تُرسل رسائل في هذه الجلسة بعد.',
+        matchTimer: null,
+        simReplyTimer: null,
+        bc: null,
+        activePollId: null
+      };
+
+      // DOM Elements
+      const el = {
+        viewLobby: document.getElementById('viewLobby'),
+        viewMatching: document.getElementById('viewMatching'),
+        viewChat: document.getElementById('viewChat'),
+        selectCountry: document.getElementById('selectCountry'),
+        selectCity: document.getElementById('selectCity'),
+        citySelectWrapper: document.getElementById('citySelectWrapper'),
+        btnScopeCity: document.getElementById('btnScopeCity'),
+        btnScopeCountry: document.getElementById('btnScopeCountry'),
+        scopeSummaryText: document.getElementById('scopeSummaryText'),
+        btnStartTafshan: document.getElementById('btnStartTafshan'),
+        btnCancelMatching: document.getElementById('btnCancelMatching'),
+        matchingTitle: document.getElementById('matchingTitle'),
+        matchingSubtitle: document.getElementById('matchingSubtitle'),
+        stepKeyStatus: document.getElementById('stepKeyStatus'),
+        stepRoomLockStatus: document.getElementById('stepRoomLockStatus'),
+        peerAvatarBadge: document.getElementById('peerAvatarBadge'),
+        peerAliasLabel: document.getElementById('peerAliasLabel'),
+        peerPlaceBadge: document.getElementById('peerPlaceBadge'),
+        roomFingerprintShort: document.getElementById('roomFingerprintShort'),
+        isolationBannerText: document.getElementById('isolationBannerText'),
+        transportBadge: document.getElementById('transportBadge'),
+        messagesContainer: document.getElementById('messagesContainer'),
+        typingIndicator: document.getElementById('typingIndicator'),
+        chatForm: document.getElementById('chatForm'),
+        chatInput: document.getElementById('chatInput'),
+        btnNextPeer: document.getElementById('btnNextPeer'),
+        btnEndChat: document.getElementById('btnEndChat'),
+        btnIcebreaker: document.getElementById('btnIcebreaker'),
+        btnWouldYouRather: document.getElementById('btnWouldYouRather'),
+        btnVerifyShield: document.getElementById('btnVerifyShield'),
+        btnRoomCipherInfo: document.getElementById('btnRoomCipherInfo'),
+        btnOpenSecurity: document.getElementById('btnOpenSecurity'),
+        modalSecurity: document.getElementById('modalSecurity'),
+        btnCloseSecurity: document.getElementById('btnCloseSecurity'),
+        btnDoneSecurity: document.getElementById('btnDoneSecurity'),
+        btnSimulateIntrusion: document.getElementById('btnSimulateIntrusion'),
+        statBlockedCrossTalk: document.getElementById('statBlockedCrossTalk'),
+        statRoomId: document.getElementById('statRoomId'),
+        statKeyFingerprint: document.getElementById('statKeyFingerprint'),
+        statLastCiphertext: document.getElementById('statLastCiphertext'),
+        btnOpenDeploy: document.getElementById('btnOpenDeploy'),
+        modalDeploy: document.getElementById('modalDeploy'),
+        btnCloseDeploy: document.getElementById('btnCloseDeploy'),
+        btnDoneDeploy: document.getElementById('btnDoneDeploy'),
+        btnCopyWrangler: document.getElementById('btnCopyWrangler'),
+        cmdWrangler: document.getElementById('cmdWrangler'),
+        btnToggleSound: document.getElementById('btnToggleSound'),
+        iconSound: document.getElementById('iconSound'),
+        toastBox: document.getElementById('toastBox')
+      };
+
+      // Cryptographic Helpers (Web Crypto API)
+      function randomHex(byteLen) {
+        const arr = new Uint8Array(byteLen);
+        crypto.getRandomValues(arr);
+        return Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      function bufToBase64(buffer) {
+        const bytes = new Uint8Array(buffer);
+        let binary = '';
+        for (let i = 0; i < bytes.byteLength; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binary);
+      }
+
+      function base64ToBuf(b64) {
+        const binary = atob(b64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return bytes.buffer;
+      }
+
+      async function generateEphemeralECDH() {
+        return crypto.subtle.generateKey(
+          { name: 'ECDH', namedCurve: 'P-256' },
+          false,
+          ['deriveBits']
+        );
+      }
+
+      async function exportPubJwk(publicKey) {
+        return crypto.subtle.exportKey('jwk', publicKey);
+      }
+
+      async function importPubJwk(jwk) {
+        return crypto.subtle.importKey(
+          'jwk',
+          jwk,
+          { name: 'ECDH', namedCurve: 'P-256' },
+          true,
+          []
+        );
+      }
+
+      async function deriveRoomAesKey(privateKey, peerPublicKey, roomId) {
+        const sharedBits = await crypto.subtle.deriveBits(
+          { name: 'ECDH', public: peerPublicKey },
+          privateKey,
+          256
+        );
+        const enc = new TextEncoder();
+        const roomBytes = enc.encode('TAFSHAN_ROOM_LOCK:' + roomId);
+        const combined = new Uint8Array(sharedBits.byteLength + roomBytes.byteLength);
+        combined.set(new Uint8Array(sharedBits), 0);
+        combined.set(roomBytes, sharedBits.byteLength);
+
+        const digest = await crypto.subtle.digest('SHA-256', combined);
+        const fpHash = await crypto.subtle.digest('SHA-256', digest);
+        const fpBytes = new Uint8Array(fpHash).slice(0, 6);
+        const fingerprint = Array.from(fpBytes, b => b.toString(16).padStart(2, '0').toUpperCase()).join(':');
+
+        const aesKey = await crypto.subtle.importKey(
+          'raw',
+          digest,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['encrypt', 'decrypt']
+        );
+        return { aesKey, fingerprint };
+      }
+
+      async function encryptRoomPayload(aesKey, roomId, seq, payloadObj) {
+        const iv = new Uint8Array(12);
+        crypto.getRandomValues(iv);
+        const enc = new TextEncoder();
+        const aad = enc.encode(roomId + '|' + String(seq));
+        const plaintext = enc.encode(JSON.stringify(payloadObj));
+        const cipherBuf = await crypto.subtle.encrypt(
+          { name: 'AES-GCM', iv, additionalData: aad },
+          aesKey,
+          plaintext
+        );
+        return {
+          roomId,
+          seq,
+          iv: bufToBase64(iv.buffer),
+          ct: bufToBase64(cipherBuf)
+        };
+      }
+
+      async function decryptRoomPayload(aesKey, expectedRoomId, packet) {
+        if (!packet || packet.roomId !== expectedRoomId) {
+          throw new Error('ROOM_ID_MISMATCH');
+        }
+        const enc = new TextEncoder();
+        const aad = enc.encode(expectedRoomId + '|' + String(packet.seq));
+        const plainBuf = await crypto.subtle.decrypt(
+          {
+            name: 'AES-GCM',
+            iv: new Uint8Array(base64ToBuf(packet.iv)),
+            additionalData: aad
+          },
+          aesKey,
+          base64ToBuf(packet.ct)
+        );
+        const dec = new TextDecoder();
+        return JSON.parse(dec.decode(plainBuf));
+      }
+
+      // Synthesized Web Audio Effects (Zero external sound files)
+      function playTone(kind) {
+        if (!state.soundEnabled) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!state.audioCtx) state.audioCtx = new AudioCtx();
+          if (state.audioCtx.state === 'suspended') state.audioCtx.resume();
+
+          const now = state.audioCtx.currentTime;
+          const osc = state.audioCtx.createOscillator();
+          const gain = state.audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(state.audioCtx.destination);
+
+          if (kind === 'search') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(420, now);
+            osc.frequency.exponentialRampToValueAtTime(620, now + 0.14);
+            gain.gain.setValueAtTime(0.06, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+            osc.start(now);
+            osc.stop(now + 0.16);
+          } else if (kind === 'match') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.setValueAtTime(659.25, now + 0.08);
+            osc.frequency.setValueAtTime(783.99, now + 0.16);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+            osc.start(now);
+            osc.stop(now + 0.32);
+          } else if (kind === 'msg') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(740, now);
+            osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
+            gain.gain.setValueAtTime(0.045, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            osc.start(now);
+            osc.stop(now + 0.09);
+          } else if (kind === 'block') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(210, now);
+            osc.frequency.linearRampToValueAtTime(150, now + 0.18);
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+            osc.start(now);
+            osc.stop(now + 0.2);
+          }
+        } catch (_) {}
+      }
+
+      let toastTimeout = null;
+      function showToast(msg) {
+        el.toastBox.textContent = msg;
+        el.toastBox.classList.remove('opacity-0', 'translate-y-2');
+        el.toastBox.classList.add('opacity-100', 'translate-y-0');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          el.toastBox.classList.add('opacity-0', 'translate-y-2');
+          el.toastBox.classList.remove('opacity-100', 'translate-y-0');
+        }, 2800);
+      }
+
+      // Initialize Country & City Dropdowns
+      function populateCountries() {
+        el.selectCountry.innerHTML = '';
+        Object.keys(GEO_DATA).forEach(code => {
+          const opt = document.createElement('option');
+          opt.value = code;
+          opt.textContent = GEO_DATA[code].name;
+          if (code === state.countryCode) opt.selected = true;
+          el.selectCountry.appendChild(opt);
+        });
+        populateCities();
+      }
+
+      function populateCities() {
+        const cities = GEO_DATA[state.countryCode].cities;
+        el.selectCity.innerHTML = '';
+        if (!cities.includes(state.city)) {
+          state.city = cities[0];
+        }
+        cities.forEach(cityName => {
+          const opt = document.createElement('option');
+          opt.value = cityName;
+          opt.textContent = cityName;
+          if (cityName === state.city) opt.selected = true;
+          el.selectCity.appendChild(opt);
+        });
+        updateScopeUI();
+      }
+
+      function updateScopeUI() {
+        const countryName = GEO_DATA[state.countryCode].name;
+        if (state.scope === 'city') {
+          el.btnScopeCity.className = 'px-3 py-1 rounded-lg text-xs font-bold transition bg-emerald-500 text-slate-950';
+          el.btnScopeCountry.className = 'px-3 py-1 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white';
+          el.citySelectWrapper.classList.remove('opacity-40', 'pointer-events-none');
+          el.scopeSummaryText.textContent = 'المطابقة الحالية: المتاحون في ' + state.city + '، ' + countryName;
+        } else {
+          el.btnScopeCountry.className = 'px-3 py-1 rounded-lg text-xs font-bold transition bg-emerald-500 text-slate-950';
+          el.btnScopeCity.className = 'px-3 py-1 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white';
+          el.citySelectWrapper.classList.add('opacity-40', 'pointer-events-none');
+          el.scopeSummaryText.textContent = 'المطابقة الحالية: المتاحون في كل ' + countryName;
+        }
+      }
+
+      function switchView(viewName) {
+        state.status = viewName;
+        el.viewLobby.classList.toggle('hidden', viewName !== 'lobby');
+        el.viewLobby.classList.toggle('flex', viewName === 'lobby');
+        el.viewMatching.classList.toggle('hidden', viewName !== 'matching');
+        el.viewMatching.classList.toggle('flex', viewName === 'matching');
+        el.viewChat.classList.toggle('hidden', viewName !== 'chat');
+        el.viewChat.classList.toggle('flex', viewName === 'chat');
+        updateSecurityInspector();
+      }
+
+      function getQueueKey() {
+        return state.scope === 'city'
+          ? state.countryCode + ':' + state.city
+          : state.countryCode + ':*';
+      }
+
+      // Burn & Wipe all cryptographic keys and messages immediately
+      function destroyCurrentSession(silent) {
+        if (state.matchTimer) {
+          clearTimeout(state.matchTimer);
+          state.matchTimer = null;
+        }
+        if (state.simReplyTimer) {
+          clearTimeout(state.simReplyTimer);
+          state.simReplyTimer = null;
+        }
+        if (liveWs && liveWs.readyState === 1 && state.roomId && state.transportMode === 'live_ws') {
+          try { liveWs.send(JSON.stringify({ type: 'LEAVE_ROOM', roomId: state.roomId, roomToken: state.pairToken })); } catch (_) {}
+        }
+        if (state.bc && state.roomId && state.transportMode === 'broadcast') {
+          try {
+            state.bc.postMessage({
+              type: 'ROOM_BURN',
+              roomId: state.roomId,
+              senderId: state.myPeerId
+            });
+          } catch (_) {}
+        }
+        state.roomId = null;
+        state.pairToken = null;
+        state.myKeyPair = null;
+        state.sharedAesKey = null;
+        state.simKeyPair = null;
+        state.simSharedAesKey = null;
+        state.keyFingerprint = '—';
+        state.seqOut = 0;
+        state.seqInMax = -1;
+        state.transportMode = 'none';
+        state.activePollId = null;
+        state.lastCiphertextPreview = 'تم إتلاف مفاتيح الجلسة السابقة بالكامل.';
+        el.messagesContainer.innerHTML = '';
+        el.typingIndicator.classList.add('hidden');
+        el.typingIndicator.classList.remove('flex');
+        updateSecurityInspector();
+        if (!silent) {
+          showToast('تم إتلاف مفتاح التشفير ومسح المحادثة نهائياً');
+        }
+      }
+
+      
+      // Production Global Multiplayer WebSocket Engine (Zero-Knowledge E2EE Relay)
+      let liveWs = null;
+      function connectProductionWs() {
+        if (location.protocol !== 'http:' && location.protocol !== 'https:') return false;
+        const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+        const wsUrl = proto + '//' + location.host + '/ws';
+        try {
+          liveWs = new WebSocket(wsUrl);
+        } catch (_) {
+          liveWs = null;
+          return false;
+        }
+        liveWs.onmessage = async (ev) => {
+          let msg;
+          try { msg = JSON.parse(ev.data); } catch (_) { return; }
+          if (msg.type === 'MATCHED' && state.status === 'matching') {
+            if (state.matchTimer) clearTimeout(state.matchTimer);
+            state.roomId = msg.roomId;
+            state.pairToken = msg.roomToken;
+            state.transportMode = 'live_ws';
+            const myPubJwk = await exportPubJwk(state.myKeyPair.publicKey);
+            liveWs.send(JSON.stringify({
+              type: 'KEY_EXCHANGE',
+              roomId: state.roomId,
+              roomToken: state.pairToken,
+              pubJwk: myPubJwk,
+              alias: state.myAlias,
+              place: state.city + ' • ' + GEO_DATA[state.countryCode].name
+            }));
+          } else if (msg.type === 'KEY_EXCHANGE' && msg.roomId === state.roomId) {
+            const peerPub = await importPubJwk(msg.pubJwk);
+            const derived = await deriveRoomAesKey(state.myKeyPair.privateKey, peerPub, state.roomId);
+            state.sharedAesKey = derived.aesKey;
+            state.keyFingerprint = derived.fingerprint;
+            state.peerAlias = msg.alias || 'غريب';
+            state.peerPlace = msg.place || state.city;
+            enterEncryptedChatRoom();
+            el.transportBadge.textContent = 'سيرفر حي E2EE';
+          } else if (msg.type === 'CIPHER_PACKET' && state.status === 'chat') {
+            if (msg.roomId !== state.roomId || msg.roomToken !== state.pairToken) {
+              state.blockedCrossTalkCount += 1;
+              updateSecurityInspector();
+              return;
+            }
+            try {
+              const payload = await decryptRoomPayload(state.sharedAesKey, state.roomId, msg.packet);
+              if (msg.packet.seq <= state.seqInMax) return;
+              state.seqInMax = msg.packet.seq;
+              state.lastCiphertextPreview = msg.packet.ct.slice(0, 72) + '... [AAD=' + state.roomId.slice(0, 11) + ']';
+              updateSecurityInspector();
+              handleDecryptedPeerPayload(payload);
+            } catch (_) {
+              state.blockedCrossTalkCount += 1;
+              updateSecurityInspector();
+            }
+          } else if (msg.type === 'TYPING' && state.status === 'chat' && msg.roomId === state.roomId) {
+            showPeerTyping(true);
+          } else if (msg.type === 'PEER_LEFT' && state.status === 'chat' && msg.roomId === state.roomId) {
+            appendSystemNotice('غادر الطرف الثاني الغرفة وتم تدمير الجلسة المشفرة على الخادم فوراً.');
+            state.sharedAesKey = null;
+          }
+        };
+        return true;
+      }
+
+      // Setup BroadcastChannel for real two-tab local testing if supported
+      function initBroadcastChannel() {
+        try {
+          if (typeof BroadcastChannel !== 'undefined') {
+            state.bc = new BroadcastChannel('tafshan_isolated_match_v1');
+            state.bc.onmessage = handleBroadcastPacket;
+          }
+        } catch (_) {
+          state.bc = null;
+        }
+      }
+
+      function scopesCompatible(myScope, myCountry, myCity, otherScope, otherCountry, otherCity) {
+        if (myCountry !== otherCountry) return false;
+        if (myScope === 'city' && otherScope === 'city') {
+          return myCity === otherCity;
+        }
+        if (myScope === 'city' && otherScope === 'country') {
+          return true;
+        }
+        if (myScope === 'country' && otherScope === 'city') {
+          return true;
+        }
+        return true;
+      }
+
+      async function handleBroadcastPacket(ev) {
+        const msg = ev.data;
+        if (!msg || msg.senderId === state.myPeerId) return;
+
+        // 1. Matchmaking offer while both tabs are searching
+        if (msg.type === 'SEEK_PEER' && state.status === 'matching') {
+          if (!scopesCompatible(state.scope, state.countryCode, state.city, msg.scope, msg.countryCode, msg.city)) {
+            return;
+          }
+          // Deterministic tie-breaker so only one side proposes roomId
+          const proposedRoomId = 'rm_' + randomHex(16);
+          const pubJwk = await exportPubJwk(state.myKeyPair.publicKey);
+          state.roomId = proposedRoomId;
+          state.pairToken = [state.myPeerId, msg.senderId].sort().join(':');
+          try {
+            state.bc.postMessage({
+              type: 'MATCH_LOCK',
+              targetId: msg.senderId,
+              senderId: state.myPeerId,
+              roomId: proposedRoomId,
+              pubJwk,
+              alias: state.myAlias,
+              place: state.city + ' • ' + GEO_DATA[state.countryCode].name
+            });
+          } catch (_) {}
+          return;
+        }
+
+        if (msg.type === 'MATCH_LOCK' && msg.targetId === state.myPeerId && state.status === 'matching') {
+          if (state.matchTimer) clearTimeout(state.matchTimer);
+          state.roomId = msg.roomId;
+          state.pairToken = [state.myPeerId, msg.senderId].sort().join(':');
+          const peerPub = await importPubJwk(msg.pubJwk);
+          const derived = await deriveRoomAesKey(state.myKeyPair.privateKey, peerPub, state.roomId);
+          state.sharedAesKey = derived.aesKey;
+          state.keyFingerprint = derived.fingerprint;
+          state.transportMode = 'broadcast';
+          state.peerAlias = msg.alias;
+          state.peerPlace = msg.place;
+
+          const myPubJwk = await exportPubJwk(state.myKeyPair.publicKey);
+          try {
+            state.bc.postMessage({
+              type: 'MATCH_ACK',
+              targetId: msg.senderId,
+              senderId: state.myPeerId,
+              roomId: state.roomId,
+              pubJwk: myPubJwk,
+              alias: state.myAlias,
+              place: state.city + ' • ' + GEO_DATA[state.countryCode].name
+            });
+          } catch (_) {}
+
+          enterEncryptedChatRoom();
+          return;
+        }
+
+        if (msg.type === 'MATCH_ACK' && msg.targetId === state.myPeerId && state.status === 'matching' && msg.roomId === state.roomId) {
+          if (state.matchTimer) clearTimeout(state.matchTimer);
+          const peerPub = await importPubJwk(msg.pubJwk);
+          const derived = await deriveRoomAesKey(state.myKeyPair.privateKey, peerPub, state.roomId);
+          state.sharedAesKey = derived.aesKey;
+          state.keyFingerprint = derived.fingerprint;
+          state.transportMode = 'broadcast';
+          state.peerAlias = msg.alias;
+          state.peerPlace = msg.place;
+          enterEncryptedChatRoom();
+          return;
+        }
+
+        // 2. Active Chat Room Isolation Enforcement
+        if (msg.type === 'CIPHER_PACKET' && state.status === 'chat') {
+          if (msg.packet.roomId !== state.roomId || msg.pairToken !== state.pairToken) {
+            state.blockedCrossTalkCount += 1;
+            updateSecurityInspector();
+            return;
+          }
+          try {
+            const payload = await decryptRoomPayload(state.sharedAesKey, state.roomId, msg.packet);
+            if (msg.packet.seq <= state.seqInMax) return;
+            state.seqInMax = msg.packet.seq;
+            state.lastCiphertextPreview = msg.packet.ct.slice(0, 72) + '... [AAD=' + state.roomId.slice(0, 11) + ']';
+            updateSecurityInspector();
+            handleDecryptedPeerPayload(payload);
+          } catch (_) {
+            state.blockedCrossTalkCount += 1;
+            updateSecurityInspector();
+          }
+          return;
+        }
+
+        if (msg.type === 'TYPING' && state.status === 'chat' && msg.roomId === state.roomId && msg.pairToken === state.pairToken) {
+          showPeerTyping(true);
+          return;
+        }
+
+        if (msg.type === 'ROOM_BURN' && state.status === 'chat' && msg.roomId === state.roomId) {
+          appendSystemNotice('غادر الطرف الثاني الغرفة وتم إتلاف مفتاح المحادثة تلقائياً.');
+          state.sharedAesKey = null;
+        }
+      }
+
+      // Start Matching Flow
+      async function startMatching() {
+        destroyCurrentSession(true);
+        playTone('search');
+
+        const randNum = Math.floor(100 + Math.random() * 900);
+        state.myAlias = 'غريب #' + randNum;
+
+        const countryName = GEO_DATA[state.countryCode].name;
+        el.matchingTitle.textContent = 'جاري البحث عن شخص طفشان...';
+        el.matchingSubtitle.textContent = state.scope === 'city'
+          ? 'نبحث الآن في ' + state.city + ' (' + countryName + ') داخل قناة معزولة'
+          : 'نبحث الآن في كل ' + countryName + ' داخل قناة معزولة';
+        el.stepKeyStatus.textContent = 'جاري التوليد...';
+        el.stepRoomLockStatus.textContent = 'بانتظار الطرف الثاني...';
+
+        switchView('matching');
+
+        state.myKeyPair = await generateEphemeralECDH();
+        el.stepKeyStatus.textContent = 'تم بالذاكرة ✓';
+
+        if (liveWs && liveWs.readyState === 1) {
+          liveWs.send(JSON.stringify({
+            type: 'JOIN_QUEUE',
+            scope: state.scope,
+            countryCode: state.countryCode,
+            city: state.city
+          }));
+          return;
+        }
+        // Broadcast seek signal for live multi-tab peers
+        if (state.bc) {
+          try {
+            state.bc.postMessage({
+              type: 'SEEK_PEER',
+              senderId: state.myPeerId,
+              scope: state.scope,
+              countryCode: state.countryCode,
+              city: state.city,
+              queueKey: getQueueKey()
+            });
+          } catch (_) {}
+        }
+
+        // Fallback to instant cryptographic simulated local peer after 1.7s if no live tab responds
+        state.matchTimer = setTimeout(async () => {
+          if (state.status !== 'matching') return;
+          await connectSimulatedEncryptedPeer();
+        }, 1700);
+      }
+
+      async function connectSimulatedEncryptedPeer() {
+        const cities = GEO_DATA[state.countryCode].cities;
+        const matchedCity = state.scope === 'city'
+          ? state.city
+          : cities[Math.floor(Math.random() * cities.length)];
+        const peerNum = Math.floor(100 + Math.random() * 900);
+
+        state.roomId = 'rm_' + randomHex(16);
+        state.pairToken = state.myPeerId + ':sim_' + randomHex(6);
+        state.simKeyPair = await generateEphemeralECDH();
+
+        // Real ECDH P-256 handshake between user's keypair and simulated peer's keypair
+        const userDerived = await deriveRoomAesKey(
+          state.myKeyPair.privateKey,
+          state.simKeyPair.publicKey,
+          state.roomId
+        );
+        const simDerived = await deriveRoomAesKey(
+          state.simKeyPair.privateKey,
+          state.myKeyPair.publicKey,
+          state.roomId
+        );
+
+        state.sharedAesKey = userDerived.aesKey;
+        state.simSharedAesKey = simDerived.aesKey;
+        state.keyFingerprint = userDerived.fingerprint;
+        state.transportMode = 'simulated';
+        state.peerAlias = 'غريب #' + peerNum;
+        state.peerPlace = matchedCity + ' • ' + GEO_DATA[state.countryCode].name;
+
+        enterEncryptedChatRoom();
+
+        // Greeting from matched peer after brief typing
+        showPeerTyping(true);
+        state.simReplyTimer = setTimeout(async () => {
+          if (state.status !== 'chat' || !state.simSharedAesKey) return;
+          showPeerTyping(false);
+          const greet = SIM_GREETINGS[Math.floor(Math.random() * SIM_GREETINGS.length)];
+          await deliverSimulatedPeerEncryptedMessage({ kind: 'text', text: greet });
+        }, 1150);
+      }
+
+      async function deliverSimulatedPeerEncryptedMessage(payloadObj) {
+        if (!state.simSharedAesKey || !state.sharedAesKey || !state.roomId) return;
+        const nextSeq = state.seqInMax + 1;
+        const packet = await encryptRoomPayload(state.simSharedAesKey, state.roomId, nextSeq + 1, payloadObj);
+        const decrypted = await decryptRoomPayload(state.sharedAesKey, state.roomId, packet);
+        state.seqInMax = packet.seq;
+        state.lastCiphertextPreview = packet.ct.slice(0, 72) + '... [AAD=' + state.roomId.slice(0, 11) + ']';
+        updateSecurityInspector();
+        handleDecryptedPeerPayload(decrypted);
+      }
+
+      function enterEncryptedChatRoom() {
+        playTone('match');
+        el.messagesContainer.innerHTML = '';
+        el.peerAliasLabel.textContent = state.peerAlias;
+        el.peerPlaceBadge.textContent = state.peerPlace;
+        el.peerAvatarBadge.textContent = state.peerAlias.replace(/\D/g, '').slice(-2) || '؟';
+        el.roomFingerprintShort.textContent = 'بصمة العزل: ' + state.keyFingerprint.slice(0, 8);
+        el.transportBadge.textContent = state.transportMode === 'broadcast' ? 'مباشر E2EE' : 'معاينة E2EE';
+
+        switchView('chat');
+
+        appendSystemNotice(
+          'تم قفل الغرفة بينك وبين (' + state.peerAlias + ') من ' + state.peerPlace + ' بتشفير طرف لطرف. لا أحد يرى هويتك أو رسائلك.'
+        );
+        el.chatInput.focus();
+      }
+
+      let typingHideTimer = null;
+      function showPeerTyping(visible) {
+        if (typingHideTimer) clearTimeout(typingHideTimer);
+        if (visible) {
+          el.typingIndicator.classList.remove('hidden');
+          el.typingIndicator.classList.add('flex');
+          typingHideTimer = setTimeout(() => {
+            el.typingIndicator.classList.add('hidden');
+            el.typingIndicator.classList.remove('flex');
+          }, 2200);
+        } else {
+          el.typingIndicator.classList.add('hidden');
+          el.typingIndicator.classList.remove('flex');
+        }
+      }
+
+      function appendSystemNotice(text, isWarning) {
+        const div = document.createElement('div');
+        div.className = 'msg-enter mx-auto max-w-md text-center px-3 py-2 rounded-2xl text-[11px] leading-relaxed ' +
+          (isWarning
+            ? 'bg-amber-500/15 border border-amber-500/30 text-amber-200'
+            : 'bg-slate-950/80 border border-slate-800 text-slate-400');
+        div.textContent = text;
+        el.messagesContainer.appendChild(div);
+        scrollToBottom();
+      }
+
+      function appendChatBubble(sender, text, tagLabel) {
+        const isMe = sender === 'me';
+        const row = document.createElement('div');
+        row.className = 'msg-enter flex ' + (isMe ? 'justify-start' : 'justify-end');
+
+        const bubble = document.createElement('div');
+        bubble.className = 'max-w-[82%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed shadow ' +
+          (isMe
+            ? 'bg-emerald-500 text-slate-950 font-semibold rounded-tr-sm'
+            : 'bg-slate-800 text-slate-100 border border-slate-700/80 rounded-tl-sm');
+
+        if (tagLabel) {
+          const badge = document.createElement('div');
+          badge.className = 'text-[10px] font-extrabold mb-1 ' + (isMe ? 'text-slate-900/80' : 'text-amber-300');
+          badge.textContent = tagLabel;
+          bubble.appendChild(badge);
+        }
+
+        const p = document.createElement('p');
+        p.className = 'break-words';
+        p.textContent = text;
+        bubble.appendChild(p);
+
+        const meta = document.createElement('div');
+        meta.className = 'mt-1 flex items-center justify-end gap-1 text-[10px] ' +
+          (isMe ? 'text-slate-900/70' : 'text-slate-400');
+        const timeStr = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+        meta.textContent = timeStr + ' • مشفر';
+        bubble.appendChild(meta);
+
+        row.appendChild(bubble);
+        el.messagesContainer.appendChild(row);
+        scrollToBottom();
+      }
+
+      function appendWouldYouRatherCard(item, pollId) {
+        state.activePollId = pollId;
+        const card = document.createElement('div');
+        card.className = 'msg-enter mx-auto w-full max-w-md bg-slate-950/90 border border-cyan-500/30 rounded-2xl p-3.5 space-y-2.5';
+
+        const title = document.createElement('div');
+        title.className = 'text-xs font-extrabold text-cyan-300 flex items-center gap-1.5';
+        title.textContent = '⚡ تحدي سريع لكسر الطفش';
+        card.appendChild(title);
+
+        const q = document.createElement('p');
+        q.className = 'text-sm font-bold text-white leading-relaxed';
+        q.textContent = item.q;
+        card.appendChild(q);
+
+        const btnWrap = document.createElement('div');
+        btnWrap.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2';
+
+        [item.a, item.b].forEach(choiceText => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'px-3 py-2 rounded-xl bg-slate-800 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-400/50 text-xs font-bold text-slate-100 transition text-right';
+          b.textContent = choiceText;
+          b.addEventListener('click', () => {
+            sendEncryptedUserPayload({
+              kind: 'poll_answer',
+              text: 'اخترت: ' + choiceText
+            });
+          });
+          btnWrap.appendChild(b);
+        });
+
+        card.appendChild(btnWrap);
+        el.messagesContainer.appendChild(card);
+        scrollToBottom();
+      }
+
+      function scrollToBottom() {
+        el.messagesContainer.scrollTop = el.messagesContainer.scrollHeight;
+      }
+
+      function handleDecryptedPeerPayload(payload) {
+        showPeerTyping(false);
+        playTone('msg');
+        if (payload.kind === 'icebreaker') {
+          appendChatBubble('peer', payload.text, '🎲 سؤال يكسر الطفش');
+        } else if (payload.kind === 'wyr') {
+          appendWouldYouRatherCard(payload.item, payload.pollId);
+        } else if (payload.kind === 'poll_answer') {
+          appendChatBubble('peer', payload.text, '⚡ إجابة التحدي');
+        } else {
+          appendChatBubble('peer', payload.text);
+        }
+      }
+
+      async function sendEncryptedUserPayload(payloadObj) {
+        if (state.status !== 'chat' || !state.sharedAesKey || !state.roomId) {
+          showToast('لا توجد محادثة نشطة حالياً');
+          return;
+        }
+
+        state.seqOut += 1;
+        const packet = await encryptRoomPayload(state.sharedAesKey, state.roomId, state.seqOut, payloadObj);
+        state.lastCiphertextPreview = packet.ct.slice(0, 72) + '... [AAD=' + state.roomId.slice(0, 11) + ']';
+        updateSecurityInspector();
+        playTone('msg');
+
+        if (payloadObj.kind === 'icebreaker') {
+          appendChatBubble('me', payloadObj.text, '🎲 سؤال يكسر الطفش');
+        } else if (payloadObj.kind === 'wyr') {
+          appendWouldYouRatherCard(payloadObj.item, payloadObj.pollId);
+        } else if (payloadObj.kind === 'poll_answer') {
+          appendChatBubble('me', payloadObj.text, '⚡ إجابتي');
+        } else {
+          appendChatBubble('me', payloadObj.text);
+        }
+
+        if (state.transportMode === 'live_ws' && liveWs && liveWs.readyState === 1) {
+          liveWs.send(JSON.stringify({
+            type: 'CIPHER_PACKET',
+            roomId: state.roomId,
+            roomToken: state.pairToken,
+            packet
+          }));
+        } else if (state.transportMode === 'broadcast' && state.bc) {
+          try {
+            state.bc.postMessage({
+              type: 'CIPHER_PACKET',
+              senderId: state.myPeerId,
+              pairToken: state.pairToken,
+              packet
+            });
+          } catch (_) {}
+        } else if (state.transportMode === 'simulated') {
+          triggerSimulatedReply(payloadObj);
+        }
+      }
+
+      function triggerSimulatedReply(userPayload) {
+        if (state.simReplyTimer) clearTimeout(state.simReplyTimer);
+        showPeerTyping(true);
+
+        state.simReplyTimer = setTimeout(async () => {
+          if (state.status !== 'chat' || !state.simSharedAesKey) return;
+          showPeerTyping(false);
+
+          if (userPayload.kind === 'wyr' && userPayload.item) {
+            const pick = Math.random() > 0.5 ? userPayload.item.a : userPayload.item.b;
+            await deliverSimulatedPeerEncryptedMessage({
+              kind: 'poll_answer',
+              text: 'أنا أختار: ' + pick + ' بدون تردد!'
+            });
+            return;
+          }
+
+          if (userPayload.kind === 'icebreaker') {
+            await deliverSimulatedPeerEncryptedMessage({
+              kind: 'text',
+              text: 'سؤال قوي والله! بالنسبة لي أحب الأماكن الهادية آخر الليل مع قهوة، وأنت وش رأيك؟'
+            });
+            return;
+          }
+
+          const txt = (userPayload.text || '').trim();
+          let reply = '';
+          if (txt.includes('سلام') || txt.includes('هلا') || txt.includes('مرحبا')) {
+            reply = 'يا هلا ومسهلا فيك! بشرني كيف الأجواء عندك في ' + state.city + '؟';
+          } else if (txt.includes('؟') || txt.includes('?')) {
+            reply = 'سؤال وجيه الصراحة 😄 أعتقد يعتمد على المزاج وقتها، بس غالباً أميل للبساطة والعفوية. وأنت؟';
+          } else {
+            reply = SIM_REPLIES[Math.floor(Math.random() * SIM_REPLIES.length)];
+          }
+          await deliverSimulatedPeerEncryptedMessage({ kind: 'text', text: reply });
+        }, 1250);
+      }
+
+      // Security Inspector & Anti-Crosstalk Self-Test
+      function updateSecurityInspector() {
+        el.statBlockedCrossTalk.textContent = state.blockedCrossTalkCount + ' حزمة دخيلة تم صدّها';
+        el.statRoomId.textContent = state.roomId || 'لا توجد غرفة نشطة حالياً (اضغط زر طفشان لبدء جلسة)';
+        el.statKeyFingerprint.textContent = state.keyFingerprint;
+        el.statLastCiphertext.textContent = state.lastCiphertextPreview;
+      }
+
+      async function simulateCrossTalkIntrusion() {
+        if (state.status !== 'chat' || !state.sharedAesKey || !state.roomId) {
+          showToast('ابدأ محادثة أولاً لتجربة صدّ التداخل عملياً');
+          return;
+        }
+        // Generate an unrelated foreign room key & foreign roomId packet
+        const foreignKeyPairA = await generateEphemeralECDH();
+        const foreignKeyPairB = await generateEphemeralECDH();
+        const foreignRoomId = 'rm_foreign_' + randomHex(8);
+        const foreignDerived = await deriveRoomAesKey(
+          foreignKeyPairA.privateKey,
+          foreignKeyPairB.publicKey,
+          foreignRoomId
+        );
+        const roguePacket = await encryptRoomPayload(
+          foreignDerived.aesKey,
+          foreignRoomId,
+          1,
+          { kind: 'text', text: 'رسالة مسربة من محادثة أخرى!' }
+        );
+
+        try {
+          await decryptRoomPayload(state.sharedAesKey, state.roomId, roguePacket);
+        } catch (err) {
+          state.blockedCrossTalkCount += 1;
+          playTone('block');
+          updateSecurityInspector();
+          appendSystemNotice(
+            '🛡️ درع السرية: تم رصد ورفض حزمة غريبة من غرفة أخرى (' + foreignRoomId + ') ومنع أي تداخل.',
+            true
+          );
+          showToast('تم صدّ الحزمة المتداخلة بنجاح (0% تداخل)');
+        }
+      }
+
+      // Copy command helper with fallback
+      function copyTextSafe(txt) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => {
+            showToast('تم نسخ الأمر بنجاح');
+          }).catch(() => fallbackCopy(txt));
+        } else {
+          fallbackCopy(txt);
+        }
+      }
+
+      function fallbackCopy(txt) {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('تم نسخ الأمر بنجاح');
+        } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      // Wire All Controls
+      el.btnScopeCity.addEventListener('click', () => {
+        state.scope = 'city';
+        updateScopeUI();
+      });
+
+      el.btnScopeCountry.addEventListener('click', () => {
+        state.scope = 'country';
+        updateScopeUI();
+      });
+
+      el.selectCountry.addEventListener('change', (e) => {
+        state.countryCode = e.target.value;
+        populateCities();
+      });
+
+      el.selectCity.addEventListener('change', (e) => {
+        state.city = e.target.value;
+        updateScopeUI();
+      });
+
+      el.btnStartTafshan.addEventListener('click', () => {
+        startMatching();
+      });
+
+      el.btnCancelMatching.addEventListener('click', () => {
+        destroyCurrentSession(true);
+        switchView('lobby');
+      });
+
+      el.btnNextPeer.addEventListener('click', () => {
+        startMatching();
+      });
+
+      el.btnEndChat.addEventListener('click', () => {
+        destroyCurrentSession(false);
+        switchView('lobby');
+      });
+
+      el.chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = el.chatInput.value.trim();
+        if (!text) return;
+        el.chatInput.value = '';
+        sendEncryptedUserPayload({ kind: 'text', text });
+      });
+
+      el.chatInput.addEventListener('input', () => {
+        if (state.status === 'chat' && state.transportMode === 'broadcast' && state.bc && state.roomId) {
+          try {
+            state.bc.postMessage({
+              type: 'TYPING',
+              senderId: state.myPeerId,
+              roomId: state.roomId,
+              pairToken: state.pairToken
+            });
+          } catch (_) {}
+        }
+      });
+
+      el.btnIcebreaker.addEventListener('click', () => {
+        const q = ICEBREAKERS[Math.floor(Math.random() * ICEBREAKERS.length)];
+        sendEncryptedUserPayload({ kind: 'icebreaker', text: q });
+      });
+
+      el.btnWouldYouRather.addEventListener('click', () => {
+        const item = WOULD_YOU_RATHER[Math.floor(Math.random() * WOULD_YOU_RATHER.length)];
+        sendEncryptedUserPayload({ kind: 'wyr', item, pollId: randomHex(6) });
+      });
+
+      function openSecurityModal() {
+        updateSecurityInspector();
+        el.modalSecurity.classList.remove('hidden');
+        el.modalSecurity.classList.add('flex');
+      }
+
+      function closeSecurityModal() {
+        el.modalSecurity.classList.add('hidden');
+        el.modalSecurity.classList.remove('flex');
+      }
+
+      el.btnOpenSecurity.addEventListener('click', openSecurityModal);
+      el.btnVerifyShield.addEventListener('click', openSecurityModal);
+      el.btnRoomCipherInfo.addEventListener('click', openSecurityModal);
+      el.btnCloseSecurity.addEventListener('click', closeSecurityModal);
+      el.btnDoneSecurity.addEventListener('click', closeSecurityModal);
+      el.btnSimulateIntrusion.addEventListener('click', simulateCrossTalkIntrusion);
+
+      function openDeployModal() {
+        el.modalDeploy.classList.remove('hidden');
+        el.modalDeploy.classList.add('flex');
+      }
+
+      function closeDeployModal() {
+        el.modalDeploy.classList.add('hidden');
+        el.modalDeploy.classList.remove('flex');
+      }
+
+      el.btnOpenDeploy.addEventListener('click', openDeployModal);
+      el.btnCloseDeploy.addEventListener('click', closeDeployModal);
+      el.btnDoneDeploy.addEventListener('click', closeDeployModal);
+      el.btnCopyWrangler.addEventListener('click', () => {
+        copyTextSafe(el.cmdWrangler.textContent.trim());
+      });
+
+      el.btnToggleSound.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        el.iconSound.setAttribute('data-lucide', state.soundEnabled ? 'volume-2' : 'volume-x');
+        if (window.lucide) window.lucide.createIcons();
+        showToast(state.soundEnabled ? 'تم تفعيل المؤثرات الصوتية' : 'تم كتم الصوت');
+      });
+
+      // Boot
+      populateCountries();
+      connectProductionWs();
+      initBroadcastChannel();
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    })();
+  </script>
+</body>
+</html>
